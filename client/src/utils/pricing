@@ -1,0 +1,48 @@
+export const makeSlotKey = (turfId, date, hour) => `${turfId}__${date}__${hour}`;
+
+export function formatHour(hour) {
+  const period = hour >= 12 ? 'PM' : 'AM';
+  const display = hour % 12 === 0 ? 12 : hour % 12;
+  const nextHour = (hour + 1) % 24;
+  const nextPeriod = nextHour >= 12 ? 'PM' : 'AM';
+  const nextDisplay = nextHour % 12 === 0 ? 12 : nextHour % 12;
+  return `${display}:00 ${period} - ${nextDisplay}:00 ${nextPeriod}`;
+}
+
+export function isWeekend(dateStr) {
+  const day = new Date(`${dateStr}T00:00:00`).getDay();
+  return day === 0 || day === 6;
+}
+
+export function calculateSlotPrice(basePrice, dateStr, hour, rules) {
+  let price = basePrice;
+  const tags = [];
+
+  if (hour >= rules.peakStartHour && hour < rules.peakEndHour) {
+    price *= rules.peakMultiplier;
+    tags.push('Peak');
+  } else {
+    tags.push('Quiet');
+  }
+
+  if (rules.holidayDates.includes(dateStr)) {
+    price *= rules.holidayMultiplier;
+    tags.push('Holiday');
+  } else if (isWeekend(dateStr)) {
+    price *= rules.weekendMultiplier;
+    tags.push('Weekend');
+  }
+
+  return {
+    price: Math.round(price),
+    tags,
+  };
+}
+
+export function applyCoupon(subtotal, coupon) {
+  if (!coupon || !coupon.active) return { discount: 0, total: subtotal };
+  const rawDiscount =
+    coupon.type === 'percent' ? Math.round((subtotal * coupon.value) / 100) : coupon.value;
+  const discount = Math.min(subtotal, rawDiscount);
+  return { discount, total: Math.max(0, subtotal - discount) };
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="shieldBg" x1="6" y1="2" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#162a47" />
+      <stop offset="60%" stop-color="#0a1426" />
+      <stop offset="100%" stop-color="#040812" />
+    </linearGradient>
+    <linearGradient id="limeRing" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ecfccb" />
+      <stop offset="45%" stop-color="#a3e635" />
+      <stop offset="100%" stop-color="#65a30d" />
+    </linearGradient>
+    <radialGradient id="topGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(24 10) rotate(90) scale(22 24)">
+      <stop offset="0%" stop-color="#a3e635" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#a3e635" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="zLime" x1="21" y1="16" x2="36" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d9f99d" />
+      <stop offset="100%" stop-color="#a3e635" />
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M24 3L41 9.5V23.5C41 33.8 33.7 41.8 24 45C14.3 41.8 7 33.8 7 23.5V9.5L24 3Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer athletic shield -->
+  <path d="M24 3L41 9.5V23.5C41 33.8 33.7 41.8 24 45C14.3 41.8 7 33.8 7 23.5V9.5L24 3Z" fill="url(#shieldBg)" stroke="url(#limeRing)" stroke-width="2.4" stroke-linejoin="round" />
+
+  <g clip-path="url(#shieldClip)">
+    <!-- Stadium floodlight top glow -->
+    <rect x="6" y="2" width="36" height="28" fill="url(#topGlow)" />
+
+    <!-- Diagonal lush turf pitch bands at bottom -->
+    <path d="M5 31L43 22V28L5 37V31Z" fill="#a3e635" fill-opacity="0.16" />
+    <path d="M5 38L43 29V47H5V38Z" fill="#a3e635" fill-opacity="0.24" />
+
+    <!-- Halfway pitch circle marking -->
+    <circle cx="24" cy="24" r="10.5" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.3" />
+  </g>
+
+  <!-- Athletic T (crisp white) -->
+  <path d="M11.5 16.5H23L22 19.8H18.8L16.6 29.5H13L15.2 19.8H10.5L11.5 16.5Z" fill="#ffffff" />
+
+  <!-- Dynamic Z (electric lime) -->
+  <path d="M24.4 16.5H36.6L35.3 19.8L27.4 26.2H34.6L33.5 29.5H20.8L22 26.2L29.8 19.8H23.3L24.4 16.5Z" fill="url(#zLime)" />
+
+  <!-- Stadium floodlight spark accent -->
+  <circle cx="24" cy="8.5" r="1.8" fill="#d9f99d" />
+</svg>
